@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шахматы — Гроссмейстер</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav id="navbar">
+            <div class="nav-brand">♚ Гроссмейстер</div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-view="game">Игра</button>
+                <button class="nav-btn" data-view="lessons">Уроки</button>
+            </div>
+        </nav>
+
+        <!-- Game View -->
+        <div id="game-view" class="view active">
+            <div class="game-container">
+                <!-- Left Panel -->
+                <div class="side-panel left-panel">
+                    <div class="player-info black-player">
+                        <div class="player-avatar">♚</div>
+                        <div class="player-details">
+                            <div class="player-name">Stockfish</div>
+                            <div class="player-rating">Рейтинг: 3500+</div>
+                        </div>
+                        <div class="captured-pieces" id="black-captured"></div>
+                    </div>
+                    <div class="eval-bar-container">
+                        <div class="eval-bar">
+                            <div class="eval-fill" id="eval-fill"></div>
+                        </div>
+                        <div class="eval-text" id="eval-text">0.0</div>
+                    </div>
+                    <div class="player-info white-player">
+                        <div class="player-avatar">♔</div>
+                        <div class="player-details">
+                            <div class="player-name">Вы</div>
+                            <div class="player-rating" id="your-color">Белые</div>
+                        </div>
+                        <div class="captured-pieces" id="white-captured"></div>
+                    </div>
+                </div>
+
+                <!-- Board -->
+                <div class="board-wrapper">
+                    <div class="board-coords-top">
+                        <span>a</span><span>b</span><span>c</span><span>d</span>
+                        <span>e</span><span>f</span><span>g</span><span>h</span>
+                    </div>
+                    <div class="board-with-coords">
+                        <div class="board-coords-left">
+                            <span>8</span><span>7</span><span>6</span><span>5</span>
+                            <span>4</span><span>3</span><span>2</span><span>1</span>
+                        </div>
+                        <div id="board" class="board"></div>
+                        <div class="board-coords-right">
+                            <span>8</span><span>7</span><span>6</span><span>5</span>
+                            <span>4</span><span>3</span><span>2</span><span>1</span>
+                        </div>
+                    </div>
+                    <div class="board-coords-bottom">
+                        <span>a</span><span>b</span><span>c</span><span>d</span>
+                        <span>e</span><span>f</span><span>g</span><span>h</span>
+                    </div>
+                </div>
+
+                <!-- Right Panel -->
+                <div class="side-panel right-panel">
+                    <div class="panel-section">
+                        <h3>Ходы</h3>
+                        <div id="move-list" class="move-list"></div>
+                    </div>
+                    <div class="panel-section">
+                        <h3>Статус</h3>
+                        <div id="status" class="status-text">Загрузка движка...</div>
+                    </div>
+                    <div class="panel-section engine-info">
+                        <h3>Движок</h3>
+                        <div id="engine-depth" class="engine-stat">Глубина: —</div>
+                        <div id="engine-nodes" class="engine-stat">Узлы: —</div>
+                        <div id="engine-line" class="engine-stat best-line">Линия: —</div>
+                    </div>
+                    <div class="panel-section controls">
+                        <button id="btn-resign" class="btn btn-danger">⛳ Сдаться</button>
+                        <div class="controls-divider"></div>
+                        <div class="controls-label">Новая игра:</div>
+                        <div style="display:flex; gap:6px;">
+                            <button id="btn-new-white" class="btn btn-primary" style="flex:1">♔ За белых</button>
+                            <button id="btn-new-black" class="btn btn-primary" style="flex:1">♚ За чёрных</button>
+                        </div>
+                        <div class="controls-divider"></div>
+                        <button id="btn-undo" class="btn">↩ Отменить ход</button>
+                        <button id="btn-flip" class="btn">🔄 Перевернуть доску</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lessons View -->
+        <div id="lessons-view" class="view">
+            <div class="lessons-container">
+                <div class="lessons-sidebar">
+                    <h2>📖 Обучение</h2>
+                    <div id="lesson-list" class="lesson-list"></div>
+                </div>
+                <div class="lesson-content" id="lesson-content">
+                    <div class="lesson-welcome">
+                        <h1>Добро пожаловать в школу шахмат!</h1>
+                        <p>Выберите урок из списка слева, чтобы начать обучение.</p>
+                        <div class="lesson-categories">
+                            <div class="category">
+                                <span class="category-icon">♟</span>
+                                <h3>Основы</h3>
+                                <p>Правила игры, ходы фигур, цель игры</p>
+                            </div>
+                            <div class="category">
+                                <span class="category-icon">♞</span>
+                                <h3>Тактика</h3>
+                                <p>Вилки, связки, открытые атаки</p>
+                            </div>
+                            <div class="category">
+                                <span class="category-icon">♜</span>
+                                <h3>Стратегия</h3>
+                                <p>Дебюты, миттельшпиль, эндшпиль</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Promotion Modal -->
+        <div id="promotion-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Превращение пешки</h3>
+                <div class="promotion-choices" id="promotion-choices"></div>
+            </div>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="gameover-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="gameover-title"></h2>
+                <p id="gameover-text"></p>
+                <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                    <button class="btn btn-primary" id="btn-gameover-white">♔ За белых</button>
+                    <button class="btn btn-primary" id="btn-gameover-black">♚ За чёрных</button>
+                </div>
+                <button class="btn" id="btn-gameover-close" style="margin-top:10px; width:100%;">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/chess-browser.js"></script>
+    <script src="js/pieces.js"></script>
+    <script src="js/lesson-board.js"></script>
+    <script src="js/lessons.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
